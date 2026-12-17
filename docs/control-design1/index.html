@@ -3667,6 +3667,10 @@ h1,h2,h3,h4{line-height:1.35}
 #control-welcome .control-welcome-toolbar{grid-column:1;grid-row:1;justify-content:end;padding:14px clamp(14px,3vw,45px)}
 #control-welcome .control-welcome-copy{display:grid;grid-column:1;grid-row:2;justify-items:center;text-align:center;width:min(100%,760px);justify-self:center;padding:14px clamp(11px,3vw,35px) 20px;gap:clamp(8px,1.9vh,17px)}
 .control-welcome-logo{display:block;width:min(76%,390px);height:auto;margin:0 auto 3px}
+/* الشعارُ يتبعُ الهويّة: الأبيضُ ليلًا والداكنُ نهارًا، فلا يذوبُ في أرضيّةٍ فاتحة */
+.control-welcome-logo-night{display:none}
+:root[data-theme="night"] .control-welcome-logo-day{display:none}
+:root[data-theme="night"] .control-welcome-logo-night{display:block}
 #control-welcome .control-welcome-copy h1{font-size:clamp(24px,4.4vw,62px)}
 #control-welcome .control-welcome-topics,#control-welcome .control-welcome-actions{justify-content:center}
 #control-welcome .control-welcome-topics{margin-block-start:3px}
@@ -28812,7 +28816,8 @@ function renderControlWelcome(host) {
   host.innerHTML = TR('<section id="control-welcome" class="' + (first ? 'playing' : '') + '" aria-labelledby="control-welcome-title">' +
     '<div class="control-welcome-toolbar">' + langSwitch() + '</div>' +
     '<div class="control-welcome-copy">' +
-      '<img class="control-welcome-logo" alt="مُحسن" src="' + CONTROL_MEDIA['logo-night'] + '">' +
+      '<img class="control-welcome-logo control-welcome-logo-day" alt="مُحسن" src="' + CONTROL_MEDIA['logo-day'] + '">' +
+      '<img class="control-welcome-logo control-welcome-logo-night" alt="" aria-hidden="true" src="' + CONTROL_MEDIA['logo-night'] + '">' +
       '<h1 id="control-welcome-title">أهلًا بك في محسن كنترول</h1>' +
       '<div class="control-welcome-topics" aria-label="أقسام الكنترول">' +
       Object.keys(CONTROL_WELCOME_TOPICS).map(key => {
