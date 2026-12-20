@@ -3725,6 +3725,31 @@ h1,h2,h3,h4{line-height:1.35}
 .cl-cardf{display:flex;align-items:center;justify-content:space-between;gap:8px;
   flex-wrap:wrap;border-block-start:1px solid var(--line);padding-block-start:8px}
 .cl-cardf code{font-size:10px;color:var(--muted)}
+
+/* ── شريطُ مطابقةِ الأعمدة: أعمدةُ صفحةِ أبيكس تحتَ شاشتِنا ── */
+.cp{margin-block-start:12px;padding:0}
+.cp>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;cursor:pointer;list-style:none;font-size:11px}
+.cp>summary::-webkit-details-marker{display:none}
+.cp>summary::before{content:'';inline-size:6px;block-size:6px;flex:none;
+  border-inline-end:1.5px solid var(--mut);border-block-end:1.5px solid var(--mut);
+  transform:rotate(-45deg);transition:transform .16s ease}
+.cp[open]>summary::before{transform:rotate(45deg)}
+.cp-h{font-weight:600;color:var(--txt)}
+.cp-tbl{font-size:10px;color:var(--mut);background:var(--bg2);
+  padding:1px 6px;border-radius:4px}
+.cp-n{color:var(--mut)}
+.cp-b{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cp-row{display:flex;flex-wrap:wrap;gap:6px}
+.cp-c{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;
+  color:var(--mut);background:var(--bg2);border:1px solid var(--brd);
+  padding:3px 8px;border-radius:6px}
+.cp-c.on{color:var(--txt);border-color:var(--ok,var(--brd))}
+.cp-c code{font-size:9.5px;opacity:.6}
+.cp-lbl{font-size:10.5px;color:var(--mut);font-weight:600}
+.cp-q{font-size:11px;color:var(--mut);line-height:1.7;
+  border-inline-start:2px solid var(--gold2);padding-inline-start:10px}
+.cp-how{font-size:10px;color:var(--mut);opacity:.75}
 </style>
 
 <style>
@@ -21126,6 +21151,179 @@ DICT.en = {
   "الفرقُ يغيّر ما يراه كلُّ مشرفٍ ويغيّر معه أمنَ مستوى الصفّ": "The difference changes what each supervisor sees, and with it row-level security",
   "apex/f114 صفحتا ٧٠٢ و٧٠٤ — الترشيحُ في الاستعلامِ لا في شرحٍ مكتوب": "apex/f114 pages 702 and 704 — the filter is in the query, not in written help",
   "عرضنا الشاشتين بكلِّ المواقعِ وعلّمنا أنّ الترشيحَ بالمشرفِ ينتظر جوابَكم": "We showed both screens with all locations and marked that filtering by supervisor awaits your answer",
+  "أيُّ فريقٍ يقف على أيِّ موقعِ مناوبة": "Which team stands at which duty location",
+  "مواقعُ المناوبةِ عندنا — والفريقُ ليس فيها": "Our duty locations — the team is not in them",
+  "ربطُ الفريقِ بموقعِ المناوبة (CON_TEAM_ID على CON_DUTY_LOCATION_ID): مَن يكتبه ومتى — عند التشكيل أم عند جدولةِ المناوبات؟ وهل يتغيّرُ بين الفتراتِ أم يثبتُ للموسم؟": "Linking a team to a duty location (CON_TEAM_ID on CON_DUTY_LOCATION_ID): who writes it and when — at formation or at shift scheduling? And does it change between periods or stay fixed for the season?",
+  "أعمدةُ هذه الصفحةِ عندهم": "Their columns for this page",
+  "سؤالٌ لهم": "A question for them",
+  "صفحة أبيكس": "APEX page",
+  "الأعمدةُ وعناوينُها من ملفِّ الصفحةِ عندهم، والمعروضُ عندنا من نصِّ الشاشةِ وهي تعمل.": "Columns and labels come from their page file; what we display is read from the live screen text.",
+  "الاسم الأول": "First name",
+  "اسم الجد": "Grandfather name",
+  "اسم الأب": "Father name",
+  "اسم العائلة": "Family name",
+  "الشهادة الصحية": "Health certificate",
+  "مرشد مسجّل": "Registered guide",
+  "تدرّب": "Trained",
+  "استلم الزي": "Uniform received",
+  "بطاقة العمل": "Work card",
+  "المؤهل": "Qualification",
+  "البريد": "Email",
+  "جوال 2": "Mobile 2",
+  "الحالة الاجتماعية": "Marital status",
+  "القسم": "Department",
+  "رمز الوظيفة": "Job code",
+  "فترة المناوبة": "Duty period",
+  "حساب المستخدم": "User account",
+  "حساب المستخدم (الثاني)": "User account (second)",
+  "رقم طلب التوظيف": "Hiring request no.",
+  "دليل الأنشطة": "Activity guides",
+  "رابط المقطع": "Video URL",
+  "مسار الملف": "File path",
+  "نوع الملف": "File type",
+  "مناطق فنادق المدينة": "Madinah hotel zones",
+  "الاسم بالعربيّة": "Arabic name",
+  "رقم التواصل": "Contact number",
+  "خط العرض": "Latitude",
+  "خط الطول": "Longitude",
+  "رابط الفندق": "Hotel URL",
+  "رابط صورة الفندق": "Hotel photo URL",
+  "نوع الشعار": "Logo type",
+  "الاسم بالإنجليزيّة": "English name",
+  "كشف الحضور": "Attendance sheet",
+  "وقت الحضور": "Check-in time",
+  "مقفل": "Locked",
+  "خط عرض التحضير": "Check-in latitude",
+  "خط طول التحضير": "Check-in longitude",
+  "خط عرض الانصراف": "Check-out latitude",
+  "خط طول الانصراف": "Check-out longitude",
+  "المفوِّض": "Delegator",
+  "المفوَّض إليه": "Delegate",
+  "وقت قبول المفوَّض أو رفضه": "Delegate accept or reject time",
+  "يبقى على مهامه": "Keeps own duties",
+  "سبب الرفض أو ملاحظة المفوَّض": "Rejection reason or delegate note",
+  "وقت السحب": "Revoke time",
+  "دور المفوَّض قبل القبول": "Delegate role before acceptance",
+  "حالة المفوَّض قبل القبول": "Delegate status before acceptance",
+  "قفل صف الليدر القديم": "Previous leader row lock",
+  "حالة الليدر السابقة": "Previous leader status",
+  "التفويض الرئيس": "Main delegation",
+  "حالة الطلب": "Request status",
+  "صاحب المكان": "Place holder",
+  "البديل أو المضاف": "Replacement or addition",
+  "موافقة صاحب المكان": "Place holder consent",
+  "وقت موافقة صاحب المكان": "Place holder consent time",
+  "موافقة البديل": "Replacement consent",
+  "وقت موافقة البديل": "Replacement consent time",
+  "الطلب الرئيس": "Main request",
+  "تغيير الوردية": "Shift change",
+  "تعارضات الأشخاص": "Person conflicts",
+  "المهمة الأولى": "First task",
+  "المهمة الثانية": "Second task",
+  "نشاط المهمة الأولى": "First task activity",
+  "نشاط المهمة الثانية": "Second task activity",
+  "بداية الأولى": "First start",
+  "بداية الثانية": "Second start",
+  "نهاية الأولى": "First end",
+  "نهاية الثانية": "Second end",
+  "نطاق الأولى": "First scope",
+  "نطاق الثانية": "Second scope",
+  "فريق الأولى": "First team",
+  "اسم فريق الأولى": "First team name",
+  "فريق الثانية": "Second team",
+  "اسم فريق الثانية": "Second team name",
+  "يوم التعارض": "Conflict day",
+  "حالة الحافلة": "Bus status",
+  "رقم اللوحة": "Plate number",
+  "مهمة الاستلام": "Pickup task",
+  "وقت استلام المحسن للحافلة": "Time the muhsen received the bus",
+  "خط عرض الاستلام": "Pickup latitude",
+  "خط طول الاستلام": "Pickup longitude",
+  "خرج محسنها ولم يُستبدل": "Its muhsen left and was not replaced",
+  "وقت خروجه": "Time he left",
+  "رقم الرحلة": "Round number",
+  "مهمة الحركة": "Movement task",
+  "حالة الرحلة": "Round status",
+  "خط عرض البداية": "Start latitude",
+  "خط طول البداية": "Start longitude",
+  "خط عرض النهاية": "End latitude",
+  "خط طول النهاية": "End longitude",
+  "المحسن المنفّذ": "Executing muhsen",
+  "فتحها": "Opened by",
+  "أغلقها": "Closed by",
+  "بديل عن": "Substitute for",
+  "أخذته مهمة": "Taken by a task",
+  "وضعه الكنترول": "Set by control",
+  "الطلب الذي غيّره": "The request that changed it",
+  "أنواع الأزمات": "Crisis types",
+  "اسم الأزمة": "Crisis name",
+  "نوع البلاغ": "Report type",
+  "خطوات الأزمات": "Crisis steps",
+  "الأزمة": "Crisis",
+  "إلزامية": "Mandatory",
+  "صور الردود": "Response photos",
+  "المهمة الفرعية التي صُوّرت": "The sub-task photographed",
+  "وقت الرفع": "Upload time",
+  "خط العرض عند التصوير": "Latitude at capture",
+  "خط الطول عند التصوير": "Longitude at capture",
+  "رحلة الباص": "Bus round",
+  "رحلة قائد الفوج إلى الجمرات": "Group leader trip to Jamarat",
+  "تكليف الوردية": "Shift assignment",
+  "نصّ التذكرة": "Ticket text",
+  "دقائق الانتظار": "Waiting minutes",
+  "تحتاج ردًّا": "Needs a reply",
+  "عدد ردود الكنترول": "Control reply count",
+  "عدد ردود الليدر": "Leader reply count",
+  "عدد رسائل الحاجّ": "Pilgrim message count",
+  "اسم الليدر": "Leader name",
+  "اسم المستخدم": "User name",
+  "رابط الخريطة": "Map link",
+  "جديدة للكنترول": "New for control",
+  "آخر حركة": "Last activity",
+  "آخر رسالة من الحاجّ": "Last pilgrim message",
+  "ستُّ حالاتِ جاهزيّةٍ للمحسن (الشهادة الصحية · بطاقة نُسك · مرشد مسجّل · تدرّب · استلم الزي · بطاقة العمل): هل يمنعُ أيٌّ منها التشكيلَ أو البدءَ أو الدخولَ إلى موقع؟ وأيُّها شرطٌ لمهمّةٍ بعينِها؟": "Six readiness flags for a muhsen (health certificate, Nusuk card, registered guide, trained, uniform received, work card): does any of them block formation, starting, or entering a location? And which is a condition for a particular task?",
+  "عمودُ `ZONE_NO` هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟": "The `ZONE_NO` column is the very title of the page, Madinah hotel zones: what defines a zone, who assigns a hotel to it, and is it used to distribute muhsens across accommodation?",
+  "كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (`IS_LOCKED`): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟": "Your attendance sheet is tied to the task, the team, and a lock flag (`IS_LOCKED`): what locks a row and when, and is it locked by delegation or by the task ending?",
+  "موافقتانِ منفصلتان في الطلب: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟": "Two separate consents in a request: the place holder consent and the replacement consent. Which is asked first, and what happens if one agrees and the other refuses?",
+  "التعارضُ عندكم يحملُ النطاقَ (`SCOPE_A/B`) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟": "Your conflict carries a scope (`SCOPE_A/B`) and a team for each side: what are the possible scope values, and which conflict is resolved by changing the team alone?",
+  "سجلُّ الحافلاتِ عندكم فيه رقمُ اللوحةِ ومحسنُ النقلِ ووقتُ الاستلامِ وموقعُه: هل نَعرضُ سجلَّ الحافلاتِ في غرفةِ التحكّمِ أم يكفي أثرُها في الرحلات؟": "Your bus register holds the plate number, the transport muhsen, and the pickup time and place: should the control room show the bus register, or is their trace in the rounds enough?",
+  "تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (`CAUSED_BY_CON_TASK_ID`): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟": "A shift assignment carries taken by a task (`CAUSED_BY_CON_TASK_ID`): does the task drop the assignment automatically or only mark it, and who restores it when the task ends?",
+  "صورةُ الردِّ تحملُ إحداثيَّ التصوير: هل نُظهرُها للكنترولِ على الخريطة، وهل تُرفضُ الصورةُ إن بَعُدت عن موقعِ المهمّة؟": "A response photo carries capture coordinates: should control see them on the map, and is a photo rejected when it is far from the task location?",
+  "التذكرةُ تحملُ عدّادَ ردودِ الكنترولِ والليدرِ ورسائلِ الحاجّ و«جديدة للكنترول»: هل العدّادُ هو ما يُحرّكُ «تأخّر الرد»، وما الحدُّ الذي يَنقلُ التذكرةَ من الليدرِ إلى الكنترول؟": "A ticket carries counters for control replies, leader replies, and pilgrim messages, plus new for control: is the counter what drives reply delay, and what threshold moves a ticket from the leader to control?",
+  "إن كان أحدُها مانعًا فهو قاعدةُ تشكيلٍ لا حقلَ عرض، ومكانُه شاشةُ البناءِ لا سجلُّ الموظفين": "If any of them blocks, it is a formation rule rather than a display field, and it belongs on the build screen, not the staff register",
+  "apex/f114 صفحة ١١٢ — ستّةُ أعمدةٍ منطقيّةٍ بلا شرطٍ مكتوبٍ في الصفحة": "apex/f114 page 112 — six boolean columns with no written condition on the page",
+  "سردناها في شريطِ أعمدةِ الصفحةِ تحتَ سجلِّ الموظفين وعلّمناها «غير موجود»": "We listed them in the page column strip under the staff register and marked them not present",
+  "عمودُ ZONE_NO هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟": "The ZONE_NO column is the very title of the page, Madinah hotel zones: what defines a zone, who assigns a hotel to it, and is it used to distribute muhsens across accommodation?",
+  "إن كانت المنطقةُ وحدةَ توزيعٍ فهي بُعدٌ ناقصٌ في شاشةِ الجهاتِ والفنادقِ كلِّها": "If the zone is a distribution unit, it is a dimension missing from the whole organizations and hotels screen",
+  "apex/f114 صفحة ٢١٠ — العمودُ موجودٌ بلا قائمةِ قيمٍ ولا شرح": "apex/f114 page 210 — the column exists with no value list and no explanation",
+  "علّمناه «غير موجود» في شريطِ الأعمدةِ تحتَ شاشةِ الجهاتِ والفنادق": "We marked it not present in the column strip under the organizations and hotels screen",
+  "كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (IS_LOCKED): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟": "Your attendance sheet is tied to the task, the team, and a lock flag (IS_LOCKED): what locks a row and when, and is it locked by delegation or by the task ending?",
+  "القفلُ يحسمُ هل يُعدَّلُ الحضورُ بعد المهمّةِ أم لا — وهو إجراءٌ لا عمودُ عرض": "The lock settles whether attendance can be edited after the task — it is a procedure, not a display column",
+  "apex/f114 صفحة ٢١٦ وصفحة ٢٢٦ — القفلُ مذكورٌ في العمودين بلا شرطٍ ظاهر": "apex/f114 pages 216 and 226 — the lock appears in both columns with no visible condition",
+  "عرضنا الحضورَ بحالتِه ووقتيه وعلّمنا القفلَ والمهمّةَ والفريقَ «غير موجود»": "We show attendance with its status and both times, and marked the lock, the task and the team not present",
+  "موافقتانِ منفصلتان في طلبِ الشخص: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟": "Two separate consents in a person request: the place holder consent and the replacement consent. Which is asked first, and what happens if one agrees and the other refuses?",
+  "تسلسلُ الموافقتين يغيّرُ شكلَ الشاشةِ وعددَ حالاتِ الطلب": "The order of the two consents changes the screen shape and the number of request states",
+  "apex/f114 صفحة ٢٣٢ — أربعةُ أعمدةٍ للموافقتين بلا ترتيبٍ مكتوب": "apex/f114 page 232 — four columns for the two consents with no written order",
+  "عرضنا الطلبَ بحالتِه ومعتمِدِه وقرارِه، وعلّمنا الموافقتين «غير موجود»": "We show the request with its status, approver and decision, and marked the two consents not present",
+  "التعارضُ عندكم يحملُ النطاقَ (SCOPE_A/B) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟": "Your conflict carries a scope (SCOPE_A/B) and a team for each side: what are the possible scope values, and which conflict is resolved by changing the team alone?",
+  "إن كان النطاقُ يُسقِطُ التعارضَ فهو شرطُ الكشفِ لا وصفَه": "If the scope resolves the conflict, it is the detection condition rather than its description",
+  "apex/f114 صفحة ٢٤٠ — منظرٌ محسوبٌ بلا قائمةِ قيمٍ للنطاق": "apex/f114 page 240 — a computed view with no value list for the scope",
+  "عرضنا الطرفين بمهمّتيهما ونشاطيهما وبدايتيهما، وعلّمنا النطاقَ والفريقَ «غير موجود»": "We show both sides with their tasks, activities and start times, and marked the scope and the team not present",
+  "سجلُّ الحافلاتِ شاشةٌ كاملةٌ عندكم، وعندنا الحركةُ وحدَها — والفرقُ قرارُ نطاقٍ لا شكل": "The bus register is a whole screen for you while we have only the movement — the difference is a scope decision, not a visual one",
+  "apex/f114 صفحة ٣٢٢ · وصفحةُ الرحلاتِ ٣٢٦": "apex/f114 page 322 and the rounds page 326",
+  "عرضنا الرحلاتِ بأرقامِها وحالاتِها وعددِ حجّاجِها، وعلّمنا سجلَّ الحافلاتِ «غير موجود»": "We show the rounds with their numbers, statuses and pilgrim counts, and marked the bus register not present",
+  "مناوبة": "Duty shift",
+  "تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (CAUSED_BY_CON_TASK_ID): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟": "A shift assignment carries taken by a task (CAUSED_BY_CON_TASK_ID): does the task drop the assignment automatically or only mark it, and who restores it when the task ends?",
+  "هذا هو الحدُّ بين المهمّةِ والورديّة، وعليه يقومُ عدُّ الفجوات": "This is the boundary between a task and a shift, and the gap count rests on it",
+  "apex/f114 صفحة ٤٠٦ — العمودُ موجودٌ بلا إجراءٍ مكتوب": "apex/f114 page 406 — the column exists with no written procedure",
+  "عرضنا التكليفَ بحالتِه وبديلِه، وعلّمنا «أخذته مهمّة» والحضورَ «غير موجود»": "We show the assignment with its status and substitute, and marked taken by a task and attendance not present",
+  "أدلة": "Guides",
+  "إن كان البعدُ يَرفضُ الصورةَ فهو تحقّقٌ في الرفعِ لا عرضٌ في المعرض": "If distance rejects the photo, it is a validation at upload rather than a display in the gallery",
+  "apex/f114 صفحة ٥١٤ — عمودا الإحداثيِّ بلا حدٍّ مكتوب": "apex/f114 page 514 — the two coordinate columns with no written limit",
+  "عرضنا الصورةَ بصاحبِها وخطوتِها ووقتِها، وعلّمنا الإحداثيَّ «غير موجود»": "We show the photo with its owner, step and time, and marked the coordinates not present",
+  "شاشةُ «تذاكر تأخّر الرد» عندنا تَعتمدُ على هذا الحدِّ بالضبط": "Our late reply tickets screen rests on exactly this threshold",
+  "apex/f114 صفحة ٥١٨ — عدّاداتٌ محسوبةٌ في المنظرِ بلا حدٍّ مكتوب": "apex/f114 page 518 — counters computed in the view with no written threshold",
+  "عرضنا التذكرةَ بحالتِها ونوعِها وعدّادِ انتظارِها، وعلّمنا العدّاداتِ «غير موجود»": "We show the ticket with its status, type and waiting counter, and marked the counters not present",
 };
 
 /* ─────────────  الماليزية  ───────────── */
@@ -31944,6 +32142,179 @@ DICT.ms = {
   "الفرقُ يغيّر ما يراه كلُّ مشرفٍ ويغيّر معه أمنَ مستوى الصفّ": "Perbezaannya mengubah apa yang dilihat setiap penyelia, dan bersamanya keselamatan peringkat baris",
   "apex/f114 صفحتا ٧٠٢ و٧٠٤ — الترشيحُ في الاستعلامِ لا في شرحٍ مكتوب": "apex/f114 halaman 702 dan 704 — penapis berada dalam pertanyaan, bukan dalam bantuan bertulis",
   "عرضنا الشاشتين بكلِّ المواقعِ وعلّمنا أنّ الترشيحَ بالمشرفِ ينتظر جوابَكم": "Kami memaparkan kedua-dua skrin dengan semua lokasi dan menandakan bahawa penapisan mengikut penyelia menunggu jawapan anda",
+  "أيُّ فريقٍ يقف على أيِّ موقعِ مناوبة": "Pasukan mana di lokasi tugas mana",
+  "مواقعُ المناوبةِ عندنا — والفريقُ ليس فيها": "Lokasi tugas kami — pasukan tiada di dalamnya",
+  "ربطُ الفريقِ بموقعِ المناوبة (CON_TEAM_ID على CON_DUTY_LOCATION_ID): مَن يكتبه ومتى — عند التشكيل أم عند جدولةِ المناوبات؟ وهل يتغيّرُ بين الفتراتِ أم يثبتُ للموسم؟": "Mengaitkan pasukan dengan lokasi tugas (CON_TEAM_ID pada CON_DUTY_LOCATION_ID): siapa menulisnya dan bila — semasa pembentukan atau semasa penjadualan syif? Adakah ia berubah antara tempoh atau kekal untuk musim?",
+  "أعمدةُ هذه الصفحةِ عندهم": "Lajur mereka bagi halaman ini",
+  "سؤالٌ لهم": "Soalan untuk mereka",
+  "صفحة أبيكس": "Halaman APEX",
+  "الأعمدةُ وعناوينُها من ملفِّ الصفحةِ عندهم، والمعروضُ عندنا من نصِّ الشاشةِ وهي تعمل.": "Lajur dan labelnya daripada fail halaman mereka; yang kami paparkan dibaca daripada teks skrin yang sedang berjalan.",
+  "الاسم الأول": "Nama pertama",
+  "اسم الجد": "Nama datuk",
+  "اسم الأب": "Nama bapa",
+  "اسم العائلة": "Nama keluarga",
+  "الشهادة الصحية": "Sijil kesihatan",
+  "مرشد مسجّل": "Pemandu berdaftar",
+  "تدرّب": "Telah dilatih",
+  "استلم الزي": "Pakaian seragam diterima",
+  "بطاقة العمل": "Kad kerja",
+  "المؤهل": "Kelayakan",
+  "البريد": "E-mel",
+  "جوال 2": "Mudah alih 2",
+  "الحالة الاجتماعية": "Status perkahwinan",
+  "القسم": "Jabatan",
+  "رمز الوظيفة": "Kod jawatan",
+  "فترة المناوبة": "Tempoh tugas",
+  "حساب المستخدم": "Akaun pengguna",
+  "حساب المستخدم (الثاني)": "Akaun pengguna (kedua)",
+  "رقم طلب التوظيف": "No. permohonan pengambilan",
+  "دليل الأنشطة": "Panduan aktiviti",
+  "رابط المقطع": "Pautan video",
+  "مسار الملف": "Laluan fail",
+  "نوع الملف": "Jenis fail",
+  "مناطق فنادق المدينة": "Zon hotel Madinah",
+  "الاسم بالعربيّة": "Nama Arab",
+  "رقم التواصل": "Nombor hubungan",
+  "خط العرض": "Latitud",
+  "خط الطول": "Longitud",
+  "رابط الفندق": "Pautan hotel",
+  "رابط صورة الفندق": "Pautan foto hotel",
+  "نوع الشعار": "Jenis logo",
+  "الاسم بالإنجليزيّة": "Nama Inggeris",
+  "كشف الحضور": "Senarai kehadiran",
+  "وقت الحضور": "Masa daftar masuk",
+  "مقفل": "Dikunci",
+  "خط عرض التحضير": "Latitud daftar masuk",
+  "خط طول التحضير": "Longitud daftar masuk",
+  "خط عرض الانصراف": "Latitud daftar keluar",
+  "خط طول الانصراف": "Longitud daftar keluar",
+  "المفوِّض": "Pewakil",
+  "المفوَّض إليه": "Penerima wakil",
+  "وقت قبول المفوَّض أو رفضه": "Masa terima atau tolak oleh penerima",
+  "يبقى على مهامه": "Kekal dengan tugasnya",
+  "سبب الرفض أو ملاحظة المفوَّض": "Sebab penolakan atau nota penerima",
+  "وقت السحب": "Masa tarik balik",
+  "دور المفوَّض قبل القبول": "Peranan penerima sebelum penerimaan",
+  "حالة المفوَّض قبل القبول": "Status penerima sebelum penerimaan",
+  "قفل صف الليدر القديم": "Kunci baris ketua terdahulu",
+  "حالة الليدر السابقة": "Status ketua terdahulu",
+  "التفويض الرئيس": "Perwakilan utama",
+  "حالة الطلب": "Status permohonan",
+  "صاحب المكان": "Pemegang tempat",
+  "البديل أو المضاف": "Pengganti atau tambahan",
+  "موافقة صاحب المكان": "Persetujuan pemegang tempat",
+  "وقت موافقة صاحب المكان": "Masa persetujuan pemegang tempat",
+  "موافقة البديل": "Persetujuan pengganti",
+  "وقت موافقة البديل": "Masa persetujuan pengganti",
+  "الطلب الرئيس": "Permohonan utama",
+  "تغيير الوردية": "Pertukaran syif",
+  "تعارضات الأشخاص": "Percanggahan orang",
+  "المهمة الأولى": "Tugas pertama",
+  "المهمة الثانية": "Tugas kedua",
+  "نشاط المهمة الأولى": "Aktiviti tugas pertama",
+  "نشاط المهمة الثانية": "Aktiviti tugas kedua",
+  "بداية الأولى": "Mula pertama",
+  "بداية الثانية": "Mula kedua",
+  "نهاية الأولى": "Tamat pertama",
+  "نهاية الثانية": "Tamat kedua",
+  "نطاق الأولى": "Skop pertama",
+  "نطاق الثانية": "Skop kedua",
+  "فريق الأولى": "Pasukan pertama",
+  "اسم فريق الأولى": "Nama pasukan pertama",
+  "فريق الثانية": "Pasukan kedua",
+  "اسم فريق الثانية": "Nama pasukan kedua",
+  "يوم التعارض": "Hari percanggahan",
+  "حالة الحافلة": "Status bas",
+  "رقم اللوحة": "Nombor plat",
+  "مهمة الاستلام": "Tugas pengambilan",
+  "وقت استلام المحسن للحافلة": "Masa muhsen menerima bas",
+  "خط عرض الاستلام": "Latitud pengambilan",
+  "خط طول الاستلام": "Longitud pengambilan",
+  "خرج محسنها ولم يُستبدل": "Muhsennya keluar dan tidak diganti",
+  "وقت خروجه": "Masa dia keluar",
+  "رقم الرحلة": "Nombor perjalanan",
+  "مهمة الحركة": "Tugas pergerakan",
+  "حالة الرحلة": "Status perjalanan",
+  "خط عرض البداية": "Latitud mula",
+  "خط طول البداية": "Longitud mula",
+  "خط عرض النهاية": "Latitud tamat",
+  "خط طول النهاية": "Longitud tamat",
+  "المحسن المنفّذ": "Muhsen pelaksana",
+  "فتحها": "Dibuka oleh",
+  "أغلقها": "Ditutup oleh",
+  "بديل عن": "Pengganti bagi",
+  "أخذته مهمة": "Diambil oleh tugas",
+  "وضعه الكنترول": "Ditetapkan oleh kawalan",
+  "الطلب الذي غيّره": "Permohonan yang mengubahnya",
+  "أنواع الأزمات": "Jenis krisis",
+  "اسم الأزمة": "Nama krisis",
+  "نوع البلاغ": "Jenis laporan",
+  "خطوات الأزمات": "Langkah krisis",
+  "الأزمة": "Krisis",
+  "إلزامية": "Wajib",
+  "صور الردود": "Foto maklum balas",
+  "المهمة الفرعية التي صُوّرت": "Subtugas yang difoto",
+  "وقت الرفع": "Masa muat naik",
+  "خط العرض عند التصوير": "Latitud ketika rakaman",
+  "خط الطول عند التصوير": "Longitud ketika rakaman",
+  "رحلة الباص": "Perjalanan bas",
+  "رحلة قائد الفوج إلى الجمرات": "Perjalanan ketua kumpulan ke Jamarat",
+  "تكليف الوردية": "Tugasan syif",
+  "نصّ التذكرة": "Teks tiket",
+  "دقائق الانتظار": "Minit menunggu",
+  "تحتاج ردًّا": "Perlu maklum balas",
+  "عدد ردود الكنترول": "Bilangan maklum balas kawalan",
+  "عدد ردود الليدر": "Bilangan maklum balas ketua",
+  "عدد رسائل الحاجّ": "Bilangan mesej jemaah",
+  "اسم الليدر": "Nama ketua",
+  "اسم المستخدم": "Nama pengguna",
+  "رابط الخريطة": "Pautan peta",
+  "جديدة للكنترول": "Baharu untuk kawalan",
+  "آخر حركة": "Aktiviti terakhir",
+  "آخر رسالة من الحاجّ": "Mesej terakhir jemaah",
+  "ستُّ حالاتِ جاهزيّةٍ للمحسن (الشهادة الصحية · بطاقة نُسك · مرشد مسجّل · تدرّب · استلم الزي · بطاقة العمل): هل يمنعُ أيٌّ منها التشكيلَ أو البدءَ أو الدخولَ إلى موقع؟ وأيُّها شرطٌ لمهمّةٍ بعينِها؟": "Enam penanda kesediaan muhsen (sijil kesihatan, kad Nusuk, pemandu berdaftar, telah dilatih, pakaian seragam diterima, kad kerja): adakah mana-mana daripadanya menghalang pembentukan, permulaan, atau kemasukan ke sesuatu lokasi? Yang mana menjadi syarat bagi tugas tertentu?",
+  "عمودُ `ZONE_NO` هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟": "Lajur `ZONE_NO` ialah tajuk halaman itu sendiri, zon hotel Madinah: apakah takrif zon, siapa menetapkan hotel kepadanya, dan adakah ia digunakan untuk mengagihkan muhsen ke penginapan?",
+  "كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (`IS_LOCKED`): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟": "Senarai kehadiran anda terikat kepada tugas, pasukan, dan penanda kunci (`IS_LOCKED`): apakah yang mengunci satu baris dan bila, dan adakah ia dikunci oleh perwakilan atau oleh tamatnya tugas?",
+  "موافقتانِ منفصلتان في الطلب: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟": "Dua persetujuan berasingan dalam satu permohonan: persetujuan pemegang tempat dan persetujuan pengganti. Yang mana diminta dahulu, dan apa jadi jika seorang bersetuju dan seorang lagi menolak?",
+  "التعارضُ عندكم يحملُ النطاقَ (`SCOPE_A/B`) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟": "Percanggahan anda membawa skop (`SCOPE_A/B`) dan pasukan bagi setiap pihak: apakah nilai skop yang mungkin, dan percanggahan mana yang selesai hanya dengan menukar pasukan?",
+  "سجلُّ الحافلاتِ عندكم فيه رقمُ اللوحةِ ومحسنُ النقلِ ووقتُ الاستلامِ وموقعُه: هل نَعرضُ سجلَّ الحافلاتِ في غرفةِ التحكّمِ أم يكفي أثرُها في الرحلات؟": "Daftar bas anda memuatkan nombor plat, muhsen pengangkutan, serta masa dan tempat pengambilan: patutkah bilik kawalan memaparkan daftar bas, atau cukupkah jejaknya dalam perjalanan?",
+  "تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (`CAUSED_BY_CON_TASK_ID`): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟": "Tugasan syif membawa diambil oleh tugas (`CAUSED_BY_CON_TASK_ID`): adakah tugas itu menggugurkan tugasan secara automatik atau hanya menandakannya, dan siapa memulihkannya apabila tugas tamat?",
+  "صورةُ الردِّ تحملُ إحداثيَّ التصوير: هل نُظهرُها للكنترولِ على الخريطة، وهل تُرفضُ الصورةُ إن بَعُدت عن موقعِ المهمّة؟": "Foto maklum balas membawa koordinat rakaman: patutkah kawalan melihatnya pada peta, dan adakah foto ditolak apabila jauh daripada lokasi tugas?",
+  "التذكرةُ تحملُ عدّادَ ردودِ الكنترولِ والليدرِ ورسائلِ الحاجّ و«جديدة للكنترول»: هل العدّادُ هو ما يُحرّكُ «تأخّر الرد»، وما الحدُّ الذي يَنقلُ التذكرةَ من الليدرِ إلى الكنترول؟": "Tiket membawa pembilang maklum balas kawalan, maklum balas ketua, dan mesej jemaah, serta baharu untuk kawalan: adakah pembilang itu yang menggerakkan kelewatan maklum balas, dan apakah ambang yang memindahkan tiket daripada ketua kepada kawalan?",
+  "إن كان أحدُها مانعًا فهو قاعدةُ تشكيلٍ لا حقلَ عرض، ومكانُه شاشةُ البناءِ لا سجلُّ الموظفين": "Jika mana-mana daripadanya menghalang, ia kaedah pembentukan bukan medan paparan, dan tempatnya di skrin pembinaan, bukan daftar kakitangan",
+  "apex/f114 صفحة ١١٢ — ستّةُ أعمدةٍ منطقيّةٍ بلا شرطٍ مكتوبٍ في الصفحة": "apex/f114 halaman 112 — enam lajur boolean tanpa syarat bertulis pada halaman",
+  "سردناها في شريطِ أعمدةِ الصفحةِ تحتَ سجلِّ الموظفين وعلّمناها «غير موجود»": "Kami menyenaraikannya dalam jalur lajur halaman di bawah daftar kakitangan dan menandakannya tidak wujud",
+  "عمودُ ZONE_NO هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟": "Lajur ZONE_NO ialah tajuk halaman itu sendiri, zon hotel Madinah: apakah takrif zon, siapa menetapkan hotel kepadanya, dan adakah ia digunakan untuk mengagihkan muhsen ke penginapan?",
+  "إن كانت المنطقةُ وحدةَ توزيعٍ فهي بُعدٌ ناقصٌ في شاشةِ الجهاتِ والفنادقِ كلِّها": "Jika zon ialah unit pengagihan, ia dimensi yang hilang daripada keseluruhan skrin entiti dan hotel",
+  "apex/f114 صفحة ٢١٠ — العمودُ موجودٌ بلا قائمةِ قيمٍ ولا شرح": "apex/f114 halaman 210 — lajur itu wujud tanpa senarai nilai dan tanpa penerangan",
+  "علّمناه «غير موجود» في شريطِ الأعمدةِ تحتَ شاشةِ الجهاتِ والفنادق": "Kami menandakannya tidak wujud dalam jalur lajur di bawah skrin entiti dan hotel",
+  "كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (IS_LOCKED): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟": "Senarai kehadiran anda terikat kepada tugas, pasukan, dan penanda kunci (IS_LOCKED): apakah yang mengunci satu baris dan bila, dan adakah ia dikunci oleh perwakilan atau oleh tamatnya tugas?",
+  "القفلُ يحسمُ هل يُعدَّلُ الحضورُ بعد المهمّةِ أم لا — وهو إجراءٌ لا عمودُ عرض": "Kunci itu menentukan sama ada kehadiran boleh disunting selepas tugas — ia prosedur, bukan lajur paparan",
+  "apex/f114 صفحة ٢١٦ وصفحة ٢٢٦ — القفلُ مذكورٌ في العمودين بلا شرطٍ ظاهر": "apex/f114 halaman 216 dan 226 — kunci itu muncul dalam kedua-dua lajur tanpa syarat yang jelas",
+  "عرضنا الحضورَ بحالتِه ووقتيه وعلّمنا القفلَ والمهمّةَ والفريقَ «غير موجود»": "Kami memaparkan kehadiran dengan statusnya dan kedua-dua masa, dan menandakan kunci, tugas dan pasukan tidak wujud",
+  "موافقتانِ منفصلتان في طلبِ الشخص: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟": "Dua persetujuan berasingan dalam permohonan orang: persetujuan pemegang tempat dan persetujuan pengganti. Yang mana diminta dahulu, dan apa jadi jika seorang bersetuju dan seorang lagi menolak?",
+  "تسلسلُ الموافقتين يغيّرُ شكلَ الشاشةِ وعددَ حالاتِ الطلب": "Urutan dua persetujuan itu mengubah bentuk skrin dan bilangan keadaan permohonan",
+  "apex/f114 صفحة ٢٣٢ — أربعةُ أعمدةٍ للموافقتين بلا ترتيبٍ مكتوب": "apex/f114 halaman 232 — empat lajur bagi dua persetujuan tanpa urutan bertulis",
+  "عرضنا الطلبَ بحالتِه ومعتمِدِه وقرارِه، وعلّمنا الموافقتين «غير موجود»": "Kami memaparkan permohonan dengan status, pelulus dan keputusannya, dan menandakan dua persetujuan itu tidak wujud",
+  "التعارضُ عندكم يحملُ النطاقَ (SCOPE_A/B) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟": "Percanggahan anda membawa skop (SCOPE_A/B) dan pasukan bagi setiap pihak: apakah nilai skop yang mungkin, dan percanggahan mana yang selesai hanya dengan menukar pasukan?",
+  "إن كان النطاقُ يُسقِطُ التعارضَ فهو شرطُ الكشفِ لا وصفَه": "Jika skop itu menyelesaikan percanggahan, ia syarat pengesanan bukan penerangannya",
+  "apex/f114 صفحة ٢٤٠ — منظرٌ محسوبٌ بلا قائمةِ قيمٍ للنطاق": "apex/f114 halaman 240 — paparan terkira tanpa senarai nilai bagi skop",
+  "عرضنا الطرفين بمهمّتيهما ونشاطيهما وبدايتيهما، وعلّمنا النطاقَ والفريقَ «غير موجود»": "Kami memaparkan kedua-dua pihak dengan tugas, aktiviti dan masa mula mereka, dan menandakan skop serta pasukan tidak wujud",
+  "سجلُّ الحافلاتِ شاشةٌ كاملةٌ عندكم، وعندنا الحركةُ وحدَها — والفرقُ قرارُ نطاقٍ لا شكل": "Daftar bas ialah satu skrin penuh bagi anda sedangkan kami hanya ada pergerakan — perbezaannya keputusan skop, bukan rupa",
+  "apex/f114 صفحة ٣٢٢ · وصفحةُ الرحلاتِ ٣٢٦": "apex/f114 halaman 322 dan halaman perjalanan 326",
+  "عرضنا الرحلاتِ بأرقامِها وحالاتِها وعددِ حجّاجِها، وعلّمنا سجلَّ الحافلاتِ «غير موجود»": "Kami memaparkan perjalanan dengan nombor, status dan bilangan jemaahnya, dan menandakan daftar bas tidak wujud",
+  "مناوبة": "Syif tugas",
+  "تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (CAUSED_BY_CON_TASK_ID): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟": "Tugasan syif membawa diambil oleh tugas (CAUSED_BY_CON_TASK_ID): adakah tugas itu menggugurkan tugasan secara automatik atau hanya menandakannya, dan siapa memulihkannya apabila tugas tamat?",
+  "هذا هو الحدُّ بين المهمّةِ والورديّة، وعليه يقومُ عدُّ الفجوات": "Inilah sempadan antara tugas dan syif, dan kiraan jurang bergantung padanya",
+  "apex/f114 صفحة ٤٠٦ — العمودُ موجودٌ بلا إجراءٍ مكتوب": "apex/f114 halaman 406 — lajur itu wujud tanpa prosedur bertulis",
+  "عرضنا التكليفَ بحالتِه وبديلِه، وعلّمنا «أخذته مهمّة» والحضورَ «غير موجود»": "Kami memaparkan tugasan dengan status dan penggantinya, dan menandakan diambil oleh tugas serta kehadiran tidak wujud",
+  "أدلة": "Panduan",
+  "إن كان البعدُ يَرفضُ الصورةَ فهو تحقّقٌ في الرفعِ لا عرضٌ في المعرض": "Jika jarak menolak foto itu, ia pengesahan semasa muat naik dan bukan paparan dalam galeri",
+  "apex/f114 صفحة ٥١٤ — عمودا الإحداثيِّ بلا حدٍّ مكتوب": "apex/f114 halaman 514 — dua lajur koordinat tanpa had bertulis",
+  "عرضنا الصورةَ بصاحبِها وخطوتِها ووقتِها، وعلّمنا الإحداثيَّ «غير موجود»": "Kami memaparkan foto dengan pemilik, langkah dan masanya, dan menandakan koordinat tidak wujud",
+  "شاشةُ «تذاكر تأخّر الرد» عندنا تَعتمدُ على هذا الحدِّ بالضبط": "Skrin tiket maklum balas lewat kami bergantung tepat pada ambang ini",
+  "apex/f114 صفحة ٥١٨ — عدّاداتٌ محسوبةٌ في المنظرِ بلا حدٍّ مكتوب": "apex/f114 halaman 518 — pembilang yang dikira dalam paparan tanpa ambang bertulis",
+  "عرضنا التذكرةَ بحالتِها ونوعِها وعدّادِ انتظارِها، وعلّمنا العدّاداتِ «غير موجود»": "Kami memaparkan tiket dengan status, jenis dan pembilang menunggunya, dan menandakan pembilang itu tidak wujud",
 };
 
 /* Copy for the redesigned entry and operations banner. */
@@ -36703,6 +37074,7 @@ const DETAIL = { staffone:'staff', careqone:'careqwait', carost:'cashortsh',
   hjact:'hjlists',
   hjactd:'hjlists',
   hjdiff:'hjlists',
+  oplocteams:'oplists',
   oproster:'oplists',
   opgaps:'oplists',
   opreqs:'oplists',
@@ -62376,6 +62748,52 @@ const CQ = [
     look:'apex/f114 صفحتا ٧٠٢ و٧٠٤ — الترشيحُ في الاستعلامِ لا في شرحٍ مكتوب',
     did:'عرضنا الشاشتين بكلِّ المواقعِ وعلّمنا أنّ الترشيحَ بالمشرفِ ينتظر جوابَكم' },
 
+  /* ── مطابقةُ الأعمدةِ في الشاشاتِ السبعَ عشرةَ القائمة: Q-59 إلى Q-67 ── */
+  { id:'Q-59', k:'no', t:'محسن', q:'ستُّ حالاتِ جاهزيّةٍ للمحسن (الشهادة الصحية · بطاقة نُسك · مرشد مسجّل · تدرّب · استلم الزي · بطاقة العمل): هل يمنعُ أيٌّ منها التشكيلَ أو البدءَ أو الدخولَ إلى موقع؟ وأيُّها شرطٌ لمهمّةٍ بعينِها؟',
+    why:'إن كان أحدُها مانعًا فهو قاعدةُ تشكيلٍ لا حقلَ عرض، ومكانُه شاشةُ البناءِ لا سجلُّ الموظفين',
+    look:'apex/f114 صفحة ١١٢ — ستّةُ أعمدةٍ منطقيّةٍ بلا شرطٍ مكتوبٍ في الصفحة',
+    did:'سردناها في شريطِ أعمدةِ الصفحةِ تحتَ سجلِّ الموظفين وعلّمناها «غير موجود»' },
+
+  { id:'Q-60', k:'no', t:'إسكان', q:'عمودُ ZONE_NO هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟',
+    why:'إن كانت المنطقةُ وحدةَ توزيعٍ فهي بُعدٌ ناقصٌ في شاشةِ الجهاتِ والفنادقِ كلِّها',
+    look:'apex/f114 صفحة ٢١٠ — العمودُ موجودٌ بلا قائمةِ قيمٍ ولا شرح',
+    did:'علّمناه «غير موجود» في شريطِ الأعمدةِ تحتَ شاشةِ الجهاتِ والفنادق' },
+
+  { id:'Q-61', k:'vague', t:'حضور', q:'كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (IS_LOCKED): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟',
+    why:'القفلُ يحسمُ هل يُعدَّلُ الحضورُ بعد المهمّةِ أم لا — وهو إجراءٌ لا عمودُ عرض',
+    look:'apex/f114 صفحة ٢١٦ وصفحة ٢٢٦ — القفلُ مذكورٌ في العمودين بلا شرطٍ ظاهر',
+    did:'عرضنا الحضورَ بحالتِه ووقتيه وعلّمنا القفلَ والمهمّةَ والفريقَ «غير موجود»' },
+
+  { id:'Q-62', k:'no', t:'طلبات', q:'موافقتانِ منفصلتان في طلبِ الشخص: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟',
+    why:'تسلسلُ الموافقتين يغيّرُ شكلَ الشاشةِ وعددَ حالاتِ الطلب',
+    look:'apex/f114 صفحة ٢٣٢ — أربعةُ أعمدةٍ للموافقتين بلا ترتيبٍ مكتوب',
+    did:'عرضنا الطلبَ بحالتِه ومعتمِدِه وقرارِه، وعلّمنا الموافقتين «غير موجود»' },
+
+  { id:'Q-63', k:'vague', t:'تعارض', q:'التعارضُ عندكم يحملُ النطاقَ (SCOPE_A/B) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟',
+    why:'إن كان النطاقُ يُسقِطُ التعارضَ فهو شرطُ الكشفِ لا وصفَه',
+    look:'apex/f114 صفحة ٢٤٠ — منظرٌ محسوبٌ بلا قائمةِ قيمٍ للنطاق',
+    did:'عرضنا الطرفين بمهمّتيهما ونشاطيهما وبدايتيهما، وعلّمنا النطاقَ والفريقَ «غير موجود»' },
+
+  { id:'Q-64', k:'no', t:'نقل', q:'سجلُّ الحافلاتِ عندكم فيه رقمُ اللوحةِ ومحسنُ النقلِ ووقتُ الاستلامِ وموقعُه: هل نَعرضُ سجلَّ الحافلاتِ في غرفةِ التحكّمِ أم يكفي أثرُها في الرحلات؟',
+    why:'سجلُّ الحافلاتِ شاشةٌ كاملةٌ عندكم، وعندنا الحركةُ وحدَها — والفرقُ قرارُ نطاقٍ لا شكل',
+    look:'apex/f114 صفحة ٣٢٢ · وصفحةُ الرحلاتِ ٣٢٦',
+    did:'عرضنا الرحلاتِ بأرقامِها وحالاتِها وعددِ حجّاجِها، وعلّمنا سجلَّ الحافلاتِ «غير موجود»' },
+
+  { id:'Q-65', k:'vague', t:'مناوبة', q:'تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (CAUSED_BY_CON_TASK_ID): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟',
+    why:'هذا هو الحدُّ بين المهمّةِ والورديّة، وعليه يقومُ عدُّ الفجوات',
+    look:'apex/f114 صفحة ٤٠٦ — العمودُ موجودٌ بلا إجراءٍ مكتوب',
+    did:'عرضنا التكليفَ بحالتِه وبديلِه، وعلّمنا «أخذته مهمّة» والحضورَ «غير موجود»' },
+
+  { id:'Q-66', k:'no', t:'أدلة', q:'صورةُ الردِّ تحملُ إحداثيَّ التصوير: هل نُظهرُها للكنترولِ على الخريطة، وهل تُرفضُ الصورةُ إن بَعُدت عن موقعِ المهمّة؟',
+    why:'إن كان البعدُ يَرفضُ الصورةَ فهو تحقّقٌ في الرفعِ لا عرضٌ في المعرض',
+    look:'apex/f114 صفحة ٥١٤ — عمودا الإحداثيِّ بلا حدٍّ مكتوب',
+    did:'عرضنا الصورةَ بصاحبِها وخطوتِها ووقتِها، وعلّمنا الإحداثيَّ «غير موجود»' },
+
+  { id:'Q-67', k:'vague', t:'تذاكر', q:'التذكرةُ تحملُ عدّادَ ردودِ الكنترولِ والليدرِ ورسائلِ الحاجّ و«جديدة للكنترول»: هل العدّادُ هو ما يُحرّكُ «تأخّر الرد»، وما الحدُّ الذي يَنقلُ التذكرةَ من الليدرِ إلى الكنترول؟',
+    why:'شاشةُ «تذاكر تأخّر الرد» عندنا تَعتمدُ على هذا الحدِّ بالضبط',
+    look:'apex/f114 صفحة ٥١٨ — عدّاداتٌ محسوبةٌ في المنظرِ بلا حدٍّ مكتوب',
+    did:'عرضنا التذكرةَ بحالتِها ونوعِها وعدّادِ انتظارِها، وعلّمنا العدّاداتِ «غير موجود»' },
+
   /* ── أسئلتُهم هم: OQ-01 إلى OQ-06 في BRS §٤٫٨، مالكُها مديرُ العمليّات ── */
   { id:'OQ-01', k:'no', t:'تتبّع', q:'متى يعمل تتبّعُ الموقعِ (دائمًا أو وقتَ الدوامِ فقط)، ومن يرى النقاط؟',
     why:'سؤالُهم المفتوحُ في BRS §٤٫٨ — وSRS §M12 يعلّق الخريطةَ الحيّةَ عليه',
@@ -64735,7 +65153,25 @@ function opSupShiftRows() {
 
 const OP_NONE = function () { return []; };
 
+/* فرقُ المواقع (٤٠٢): مواقعُ المناوبةِ عندنا، والفريقُ المربوطُ بكلِّ موقعٍ
+   ليس في بذرتِنا — فعمودُه شَرطةٌ وسؤالُه مكتوب. */
+function opLocTeamRows() {
+  return (CF_DUTY_FN() || []).map(function (d) {
+    return { loc:d.place, lkind:cfLocKind(d.kind).ar,
+      center:(cfCenter(d.center) || {}).ar || '', on:true };
+  });
+}
+
 const OP_PAGES = [
+  { k:'oplocteams', pg:402, tbl:'CON_DUTY_LOCATION_TEAMS', i:'i-users',
+    l:'فرق المواقع', d:'أيُّ فريقٍ يقف على أيِّ موقعِ مناوبة',
+    src:'مواقعُ المناوبةِ عندنا — والفريقُ ليس فيها', rows:opLocTeamRows,
+    q:'ربطُ الفريقِ بموقعِ المناوبة (CON_TEAM_ID على CON_DUTY_LOCATION_ID): مَن يكتبه ومتى — عند التشكيل أم عند جدولةِ المناوبات؟ وهل يتغيّرُ بين الفتراتِ أم يثبتُ للموسم؟',
+    cols:[['الرقم','120px',''], ['موقع المناوبة','220px','loc'],
+          ['نوع الموقع','140px','lkind'], ['المركز','230px','center'],
+          ['الفريق','200px',''], ['فعّال','110px','on'],
+          ['الموسم','110px','season'], ['آخر تعديل','150px','']] },
+
   { k:'oproster', pg:408, tbl:'V_CON_SHIFT_ROSTER', i:'i-clip',
     l:'كشف المناوبات', d:'من على أيِّ ورديّةٍ، وبأيِّ تخصّصٍ ومركز',
     src:'محسنونا وفترتُهم ومراكزُهم', rows:opRosterRows,
@@ -64836,6 +65272,7 @@ const OP_PAGES = [
 OP_PAGES.forEach(p => CL_REG.push(p));
 
 function screenOplists()  { return clHub(OP_PAGES, OP_HUB_T, OP_HUB_D, 'oplists', OP_HUB_N); }
+function screenOpLocTeams() { return clScreen('oplocteams'); }
 function screenOpRoster() { return clScreen('oproster'); }
 function screenOpGaps()   { return clScreen('opgaps'); }
 function screenOpReqs()   { return clScreen('opreqs'); }
@@ -64844,6 +65281,295 @@ function screenOpMem()    { return clScreen('opmem'); }
 function screenOpBlocks() { return clScreen('opblocks'); }
 function screenOpSupReq() { return clScreen('opsupreq'); }
 function screenOpSupSh()  { return clScreen('opsupsh'); }
+
+/* ============================================================
+   مطابقةُ الأعمدة — الشاشاتُ التي عندنا وعندهم، عمودًا بعمود
+
+   هذه الشاشاتُ السبعَ عشرةَ موجودةٌ عندنا أصلًا وتعملُ بإجراءاتِها،
+   لكنّها لا تعرضُ كلَّ عمودٍ في صفحةِ أبيكس المقابلة. فبدل أن نقول
+   «جزئي» ونسكت، نضعُ تحتَ كلِّ شاشةٍ شريطًا يسردُ أعمدةَ الصفحةِ
+   عندهم كلَّها: ما تعرضُه شاشتُنا مُعلَّمٌ بصحّ، وما لا تعرضُه
+   مُعلَّمٌ «غير موجود» — ومعه سؤالُه إن كان عنصرَ بزنسٍ لا زينة.
+
+   القياسُ ليس تخمينًا: أعمدةُ أبيكس وعناوينُها مقروءةٌ من
+   `apex/f114/application/pages/page_NNNNN.sql`، وما تعرضُه شاشتُنا
+   مقروءٌ من نصِّ الشاشةِ نفسِها وهي تعملُ في المتصفّح.
+
+   وزوجُ العمودِ عندهم — `X_ID` و`X_ID_TXT` — عنصرُ بزنسٍ واحدٌ
+   لا اثنان، فيُحسب مرّةً واحدة.
+   ============================================================ */
+
+const CP_T       = 'أعمدةُ هذه الصفحةِ عندهم';
+const CP_OURS    = 'عندنا';
+const CP_NOT     = 'غير موجود';
+const CP_ASK     = 'سؤالٌ لهم';
+const CP_PAGE    = 'صفحة أبيكس';
+const CP_OF      = 'من';
+const CP_HOWREAD = 'الأعمدةُ وعناوينُها من ملفِّ الصفحةِ عندهم، والمعروضُ عندنا من نصِّ الشاشةِ وهي تعمل.';
+
+/* [code, label, have] — have === 1 أي تعرضُه شاشتُنا */
+const CP_PAGES = {
+  100: { tbl:'CON_SETTINGS', n:'الإعدادات', cols:[
+    ['SETTING_KEY','المفتاح',1], ['SETTING_VALUE','القيمة',1],
+    ['DESCRIPTION','الوصف',1], ['SEASON','الموسم',1],
+    ['COMPANY_ID','الشركة',0], ['CON_SETTING_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  112: { tbl:'CON_MUHSEENS', n:'المحسنون', cols:[
+    ['FIRST_NAME','الاسم الأول',1], ['MID_NAME','اسم الجد',1],
+    ['FATHER_NAME','اسم الأب',1], ['LAST_NAME','اسم العائلة',1],
+    ['CON_MUHSEEN_ID','المحسن',1], ['CON_SPECIALTY_ID','التخصص',1],
+    ['CON_TYPE_ID','الرتبة',1], ['COMPANY_ID','الشركة',1],
+    ['IS_HEALTH_CERTIFICATE','الشهادة الصحية',0], ['IS_NUSUK_CARD','بطاقة نسك',0],
+    ['IS_REGISTERED_GUIDE','مرشد مسجّل',0], ['IS_TRAINED','تدرّب',0],
+    ['IS_UNIFORM','استلم الزي',0], ['IS_WORK_CARD','بطاقة العمل',0],
+    ['EDU_QUALIFICATION','المؤهل',0], ['EMAIL','البريد',0],
+    ['MOBILE_NO','الجوال',0], ['MOBILE_NO2','جوال 2',0],
+    ['GENDER','الجنس',0], ['MARITAL_STATUS','الحالة الاجتماعية',0],
+    ['CITY_ID','المدينة',0], ['COUNTRY_ID','الدولة',0],
+    ['CON_DEPT_ID','القسم',0], ['CON_JOB_CODE','رمز الوظيفة',0],
+    ['SHIFT_NO','فترة المناوبة',0], ['SHIFT_SOURCE','مصدر الفترة',0],
+    ['SEC_USER_ID','حساب المستخدم',0], ['USER_ID','حساب المستخدم (الثاني)',0],
+    ['HI_REQUESTS_ID','رقم طلب التوظيف',0], ['NOTE','ملاحظة',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  116: { tbl:'CON_ACTIVITY_GUIDES', n:'دليل الأنشطة', cols:[
+    ['ACTIVITY_ID','النشاط',1], ['GUIDE_TITLE','العنوان',1],
+    ['GUIDE_TEXT','النص',1], ['GUIDE_TYPE','نوع المرفق',1],
+    ['SORT_ORDER','الترتيب',1], ['UPDATE_DATE','آخر تعديل',1],
+    ['LANGUAGE_CODE','اللغة',0], ['VIDEO_URL','رابط المقطع',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['CON_ACTIVITY_GUIDE_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0]] },
+
+  210: { tbl:'CON_CITY_HOTEL_ZONES', n:'مناطق فنادق المدينة', cols:[
+    ['HOTEL_ID','الفندق',1], ['HOTEL_NAME','اسم الفندق',1],
+    ['NAME_AR','الاسم بالعربيّة',1],
+    ['ZONE_NO','المنطقة',0], ['CITY_ID','المدينة',0],
+    ['CONTACT_NO','رقم التواصل',0], ['LICEN_NO','رقم الترخيص',0],
+    ['LATI','خط العرض',0], ['LONGT','خط الطول',0],
+    ['HOTEL_URL','رابط الفندق',0], ['HOTEL_PHOTO_URL','رابط صورة الفندق',0],
+    ['LOGO_MIME_TYPE','نوع الشعار',0], ['NAME_EN','الاسم بالإنجليزيّة',0],
+    ['IS_ACTIVE','فعّال',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  216: { tbl:'CON_TASK_ATTENDANCE', n:'كشف الحضور', cols:[
+    ['CON_MUHSEEN_ID','المحسن',1], ['ATTENDANCE_STATUS','حالة الحضور',1],
+    ['CHECK_IN_DATE','وقت الحضور',1], ['CHECK_OUT_DATE','وقت الانصراف',1],
+    ['ATTENDANCE_ROLE','الدور',1],
+    ['CON_TASK_ID','المهمة',0], ['CON_TEAM_ID','الفريق',0],
+    ['CON_PERSON_REQUEST_ID','طلب الشخص',0], ['IS_LOCKED','مقفل',0],
+    ['CHECK_IN_LATITUDE','خط عرض التحضير',0], ['CHECK_IN_LONGITUDE','خط طول التحضير',0],
+    ['CHECK_OUT_LATITUDE','خط عرض الانصراف',0], ['CHECK_OUT_LONGITUDE','خط طول الانصراف',0],
+    ['NOTE','ملاحظة',0], ['COMPANY_ID','الشركة',0],
+    ['CON_TASK_ATTENDANCE_ID','الرقم',0], ['IS_ACTIVE','فعّال',0],
+    ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  226: { tbl:'CON_TASK_DELEGATIONS', n:'التفويض', cols:[
+    ['CON_TASK_ID','المهمة',1], ['DELEGATION_STATUS','الحالة',1],
+    ['IS_BY_CONTROL','تفويض من الكنترول',1],
+    ['DELEGATED_BY_CON_MUHSEEN_ID','المفوِّض',1],
+    ['DELEGATED_TO_CON_MUHSEEN_ID','المفوَّض إليه',1],
+    ['RESPONSE_DATE','وقت قبول المفوَّض أو رفضه',1],
+    ['KEEP_MUHSEEN_DUTIES','يبقى على مهامه',0],
+    ['RESPONSE_REASON','سبب الرفض أو ملاحظة المفوَّض',0],
+    ['REVOKE_DATE','وقت السحب',0],
+    ['DELEGATE_PREV_ROLE','دور المفوَّض قبل القبول',0],
+    ['DELEGATE_PREV_STATUS','حالة المفوَّض قبل القبول',0],
+    ['LEADER_PREV_LOCKED','قفل صف الليدر القديم',0],
+    ['LEADER_PREV_STATUS','حالة الليدر السابقة',0],
+    ['GROUP_MAIN_DELEGATION_ID','التفويض الرئيس',0],
+    ['CON_TASK_GROUP_ID','المجموعة',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['CON_TASK_DELEGATION_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  232: { tbl:'CON_PERSON_REQUESTS', n:'طلبات الأشخاص', cols:[
+    ['CON_PERSON_REQUEST_ID','الطلب',1], ['REQUEST_TYPE','نوع الطلب',1],
+    ['REQUEST_STATUS','حالة الطلب',1], ['CON_TASK_ID','المهمة',1],
+    ['CON_TASK_GROUP_ID','المجموعة',1], ['CURRENT_CON_MUHSEEN_ID','صاحب المكان',1],
+    ['REPLACEMENT_CON_MUHSEEN_ID','البديل أو المضاف',1], ['REASON','السبب',1],
+    ['APPROVER_CON_MUHSEEN_ID','المعتمد',1], ['DECIDED_DATE','وقت القرار',1],
+    ['DECIDED_BY_USER','قرّره',1], ['EXCUSE_START','من',1], ['EXCUSE_END','إلى',1],
+    ['CURRENT_CONSENT','موافقة صاحب المكان',0],
+    ['CURRENT_CONSENT_DATE','وقت موافقة صاحب المكان',0],
+    ['REPLACEMENT_CONSENT','موافقة البديل',0],
+    ['REPLACEMENT_CONSENT_DATE','وقت موافقة البديل',0],
+    ['RAISED_BY_CON_MUHSEEN_ID','رافع الطلب',0],
+    ['GROUP_MAIN_REQUEST_ID','الطلب الرئيس',0],
+    ['TARGET_CON_DUTY_SHIFT_ID','تغيير الوردية',0],
+    ['CON_SHIFT_ASSIGNMENT_ID','تكليف المناوبة',0],
+    ['CON_HAJ_BUS_ID','الحافلة',0], ['CON_HAJ_MEAL_BUFFET_ID','البوفيه',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['IS_ACTIVE','فعّال',0],
+    ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  240: { tbl:'V_CON_PERSON_CONFLICTS', n:'تعارضات الأشخاص', cols:[
+    ['CON_MUHSEEN_ID','المحسن',1], ['TASK_A','المهمة الأولى',1],
+    ['TASK_B','المهمة الثانية',1], ['ACTIVITY_A','نشاط المهمة الأولى',1],
+    ['ACTIVITY_B','نشاط المهمة الثانية',1], ['START_A','بداية الأولى',1],
+    ['START_B','بداية الثانية',1],
+    ['END_A','نهاية الأولى',0], ['END_B','نهاية الثانية',0],
+    ['SCOPE_A','نطاق الأولى',0], ['SCOPE_B','نطاق الثانية',0],
+    ['TEAM_A','فريق الأولى',0], ['TEAM_A_NAME','اسم فريق الأولى',0],
+    ['TEAM_B','فريق الثانية',0], ['TEAM_B_NAME','اسم فريق الثانية',0],
+    ['CONFLICT_DAY','يوم التعارض',0]] },
+
+  322: { tbl:'CON_HAJ_BUSES', n:'الحافلات', cols:[
+    ['CON_HAJ_BUS_ID','الرقم',1], ['BUS_STATUS','حالة الحافلة',1],
+    ['BUS_PLATE','رقم اللوحة',0], ['BUS_SEQ','رقم الحافلة',0],
+    ['CON_MUHSEEN_ID','محسن النقل',0], ['SERVICE_CENTER_ID','مركز الضيافة',0],
+    ['PICKUP_CON_TASK_ID','مهمة الاستلام',0],
+    ['RECEIVED_DATE','وقت استلام المحسن للحافلة',0],
+    ['RECEIVED_LATITUDE','خط عرض الاستلام',0],
+    ['RECEIVED_LONGITUDE','خط طول الاستلام',0],
+    ['IS_VACATED','خرج محسنها ولم يُستبدل',0], ['VACATED_DATE','وقت خروجه',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['IS_ACTIVE','فعّال',0],
+    ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  326: { tbl:'CON_HAJ_BUS_ROUNDS', n:'رحلات الحافلات', cols:[
+    ['ROUND_NO','رقم الرحلة',1], ['CON_HAJ_BUS_ID','الحافلة',1],
+    ['CON_TASK_ID','مهمة الحركة',1], ['ROUND_STATUS','حالة الرحلة',1],
+    ['TRIP_PILGRIMS_COUNT','عدد الحجاج',1], ['PLANNED_START','الموعد المخطط',1],
+    ['START_DATE','بدأت',0], ['END_DATE','انتهت',0],
+    ['START_LATITUDE','خط عرض البداية',0], ['START_LONGITUDE','خط طول البداية',0],
+    ['END_LATITUDE','خط عرض النهاية',0], ['END_LONGITUDE','خط طول النهاية',0],
+    ['EXECUTED_BY_CON_MUHSEEN_ID','المحسن المنفّذ',0],
+    ['CON_PERSON_REQUEST_ID','طلب الشخص',0],
+    ['OPEN_USER','فتحها',0], ['CLOSE_USER','أغلقها',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['CON_HAJ_BUS_ROUND_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  404: { tbl:'CON_DUTY_SHIFTS', n:'المناوبات', cols:[
+    ['SHIFT_NO','الفترة',1], ['SHIFT_START','البداية',1],
+    ['SHIFT_END','النهاية',1], ['REQUIRED_COUNT','العدد المطلوب',1],
+    ['CON_DUTY_LOCATION_ID','موقع المناوبة',0],
+    ['COMPANY_ID','الشركة',0], ['CON_DUTY_SHIFT_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  406: { tbl:'CON_SHIFT_ASSIGNMENTS', n:'تكليفات المناوبة وحضورها', cols:[
+    ['CON_DUTY_SHIFT_ID','المناوبة',1], ['CON_MUHSEEN_ID','المحسن',1],
+    ['ASSIGNMENT_STATUS','حالة التكليف',1],
+    ['SUBSTITUTE_FOR_CON_MUHSEEN_ID','بديل عن',1],
+    ['ATTENDANCE_STATUS','حالة الحضور',0], ['CHECK_IN_DATE','وقت الحضور',0],
+    ['CHECK_OUT_DATE','وقت الانصراف',0],
+    ['CHECK_IN_LATITUDE','خط عرض التحضير',0], ['CHECK_IN_LONGITUDE','خط طول التحضير',0],
+    ['CHECK_OUT_LATITUDE','خط عرض الانصراف',0], ['CHECK_OUT_LONGITUDE','خط طول الانصراف',0],
+    ['CAUSED_BY_CON_TASK_ID','أخذته مهمة',0], ['IS_MANUAL','وضعه الكنترول',0],
+    ['CON_PERSON_REQUEST_ID','الطلب الذي غيّره',0],
+    ['FILE_NAME','مسار الملف',0], ['FILE_MIME_TYPE','نوع الملف',0],
+    ['COMPANY_ID','الشركة',0], ['CON_SHIFT_ASSIGNMENT_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  500: { tbl:'CON_CRISIS_TYPES', n:'أنواع الأزمات', cols:[
+    ['CRISIS_NAME','اسم الأزمة',1],
+    ['CON_CRISIS_PRIORITY_LEVEL_ID','الأولوية',1],
+    ['CON_REPORT_TYPE_ID','نوع البلاغ',1],
+    ['COMPANY_ID','الشركة',0], ['CON_CRISIS_TYPE_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  502: { tbl:'CON_CRISIS_TYPE_DTLS', n:'خطوات الأزمات', cols:[
+    ['CON_CRISIS_TYPE_ID','الأزمة',1], ['CRISIS_DTL_NAME','الخطوة',1],
+    ['ORDARING','الترتيب',0], ['IS_REQUERD','إلزامية',0],
+    ['COMPANY_ID','الشركة',0], ['CON_CRISIS_TYPE_DTL_ID','الرقم',0],
+    ['IS_ACTIVE','فعّال',0], ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  514: { tbl:'CON_RESPONSE_PHOTOS', n:'صور الردود', cols:[
+    ['CON_MUHSEEN_ID','المحسن',1], ['CON_TASK_ID','المهمة',1],
+    ['CON_SUB_TASK_ID','المهمة الفرعية التي صُوّرت',1],
+    ['FILE_NAME','مسار الملف',1], ['UPLOAD_DATE','وقت الرفع',1],
+    ['PHOTO_LATITUDE','خط العرض عند التصوير',0],
+    ['PHOTO_LONGITUDE','خط الطول عند التصوير',0],
+    ['ACTIVITY_ID','النشاط',0], ['SUB_ACTIVITY_TYPE_ID','النشاط الفرعي',0],
+    ['CON_TASK_GROUP_ID','المجموعة',0],
+    ['CON_HAJ_BUS_ID','الباص',0], ['CON_HAJ_BUS_ROUND_ID','رحلة الباص',0],
+    ['CON_HAJ_MEAL_BUFFET_ID','البوفيه',0],
+    ['CON_JAMARAT_TRIP_ID','رحلة قائد الفوج إلى الجمرات',0],
+    ['CON_SHIFT_ASSIGNMENT_ID','تكليف الوردية',0],
+    ['FILE_MIME_TYPE','نوع الملف',0], ['COMPANY_ID','الشركة',0],
+    ['CON_RESPONSE_PHOTO_ID','الرقم',0], ['IS_ACTIVE','فعّال',0],
+    ['SEASON','الموسم',0], ['UPDATE_DATE','آخر تعديل',0]] },
+
+  518: { tbl:'V_CON_TICKETS_REP', n:'تذاكر الحجاج', cols:[
+    ['CON_TICKET_ID','رقم التذكرة',1], ['CON_PILGRIM_ID','الحاجّ',1],
+    ['CON_TICKET_TYPE_ID','نوع التذكرة',1], ['TICKET_TYPE_NAME','اسم النوع',1],
+    ['CON_TICKET_STATUS_ID','حالة التذكرة',1], ['TICKET_STATUS','اسم الحالة',1],
+    ['IS_URGENT','عاجلة',1], ['IS_CLOSED','مغلقة',1],
+    ['IS_FOR_CONTROL','للكنترول',1], ['NOTE','نصّ التذكرة',1],
+    ['WAITING_MINUTES','دقائق الانتظار',1], ['NEEDS_REPLY','تحتاج ردًّا',1],
+    ['SERVICE_CENTER_ID','المركز',1],
+    ['CONTROL_REPLIES','عدد ردود الكنترول',0],
+    ['LEADER_REPLIES','عدد ردود الليدر',0],
+    ['PILGRIM_SENDS','عدد رسائل الحاجّ',0],
+    ['LEADER_CON_MUHSEEN_ID','الليدر',0], ['LEADER_NAME','اسم الليدر',0],
+    ['TO_SEC_USER_ID','حساب المستخدم',0], ['TO_USER_NAME','اسم المستخدم',0],
+    ['MAP_URL','رابط الخريطة',0],
+    ['TICKET_LATITUDE','خط العرض',0], ['TICKET_LONGITUDE','خط الطول',0],
+    ['CON_PROGRAM_TASK_ID','صف البرنامج',0],
+    ['IS_NEW_FOR_CONTROL','جديدة للكنترول',0],
+    ['LAST_DATE','آخر حركة',0], ['LAST_PILGRIM_DATE','آخر رسالة من الحاجّ',0],
+    ['SORT_NO','الترتيب',0], ['IS_ACTIVE','فعّال',0]] }
+};
+
+/* سؤالُ العمودِ الناقصِ حين يكونُ عنصرَ بزنسٍ لا حقلَ نظام */
+const CP_ASKS = {
+  112:'ستُّ حالاتِ جاهزيّةٍ للمحسن (الشهادة الصحية · بطاقة نُسك · مرشد مسجّل · تدرّب · استلم الزي · بطاقة العمل): هل يمنعُ أيٌّ منها التشكيلَ أو البدءَ أو الدخولَ إلى موقع؟ وأيُّها شرطٌ لمهمّةٍ بعينِها؟',
+  210:'عمودُ `ZONE_NO` هو عنوانُ الصفحةِ نفسِها «مناطق فنادق المدينة»: ما تعريفُ المنطقةِ ومَن يسنِدُ الفندقَ إليها، وهل تُستعملُ في توزيعِ المحسنينَ على السكن؟',
+  216:'كشفُ الحضورِ عندكم مربوطٌ بالمهمّةِ والفريقِ وبعلمِ القفل (`IS_LOCKED`): ما الذي يَقفلُ الصفَّ ومتى، وهل يُقفَلُ بالتفويضِ أم بانتهاءِ المهمّة؟',
+  232:'موافقتانِ منفصلتان في الطلب: موافقةُ صاحبِ المكانِ وموافقةُ البديل. أيُّهما يُطلبُ أولًا، وماذا يحدثُ إن وافق أحدُهما ورفض الآخر؟',
+  240:'التعارضُ عندكم يحملُ النطاقَ (`SCOPE_A/B`) والفريقَ لكلِّ طرف: ما قيمُ النطاقِ المحتملةُ وأيُّ تعارضٍ يَسقطُ بتغييرِ الفريقِ وحدَه؟',
+  322:'سجلُّ الحافلاتِ عندكم فيه رقمُ اللوحةِ ومحسنُ النقلِ ووقتُ الاستلامِ وموقعُه: هل نَعرضُ سجلَّ الحافلاتِ في غرفةِ التحكّمِ أم يكفي أثرُها في الرحلات؟',
+  406:'تكليفُ المناوبةِ يحملُ «أخذته مهمّة» (`CAUSED_BY_CON_TASK_ID`): هل تُسقِطُ المهمّةُ التكليفَ تلقائيًّا أم تُعلَّمُ عليه فقط، ومَن يُعيدُه إن انتهت المهمّة؟',
+  514:'صورةُ الردِّ تحملُ إحداثيَّ التصوير: هل نُظهرُها للكنترولِ على الخريطة، وهل تُرفضُ الصورةُ إن بَعُدت عن موقعِ المهمّة؟',
+  518:'التذكرةُ تحملُ عدّادَ ردودِ الكنترولِ والليدرِ ورسائلِ الحاجّ و«جديدة للكنترول»: هل العدّادُ هو ما يُحرّكُ «تأخّر الرد»، وما الحدُّ الذي يَنقلُ التذكرةَ من الليدرِ إلى الكنترول؟'
+};
+
+/* الشريطُ نفسُه — يُوضَعُ تحتَ الشاشةِ لا داخلَ بطاقتِها */
+function cpStrip(pg) {
+  const p = CP_PAGES[pg];
+  if (!p) return '';
+  const have = p.cols.filter(c => c[2]);
+  const miss = p.cols.filter(c => !c[2]);
+  const chip = (c, on) => '<span class="cp-c' + (on ? ' on' : '') + '">' +
+    (on ? icon('i-checkc', 's12') : '') + E(c[1]) +
+    '<code>' + LTR(c[0]) + '</code></span>';
+  return '<details class="card control-card cp">' +
+    '<summary>' +
+      '<span class="cp-h">' + E(CP_T) + '</span>' +
+      '<code class="cp-tbl">' + LTR(p.tbl) + '</code>' +
+      '<span class="cp-n">' + E(CP_PAGE) + ' ' + AR(pg) + '</span>' +
+      '<span class="cp-n">' + AR(have.length) + ' ' + E(CP_OURS) + ' ' +
+        E(CP_OF) + ' ' + AR(p.cols.length) + '</span>' +
+    '</summary>' +
+    '<div class="cp-b">' +
+      '<div class="cp-row">' + have.map(c => chip(c, 1)).join('') + '</div>' +
+      (miss.length ? '<div class="cp-lbl">' + E(CP_NOT) + '</div>' +
+        '<div class="cp-row">' + miss.map(c => chip(c, 0)).join('') + '</div>' : '') +
+      (CP_ASKS[pg] ? '<div class="cp-q"><b>' + E(CP_ASK) + ':</b> ' +
+        E(CP_ASKS[pg]) + '</div>' : '') +
+      '<div class="cp-how">' + E(CP_HOWREAD) + '</div>' +
+    '</div>' +
+  '</details>';
+}
+
+/* أيُّ شاشةٍ عندنا تقابلُ أيَّ صفحةٍ عندهم — والشاشةُ قد تقابلَ صفحتين */
+const CP_ROUTE = {
+  cfsettings:[100], staff:[112], guides:[116], orgs:[210], attend:[216],
+  cactrldel:[226], careqall:[232], caclash:[240], transport:[322, 326],
+  shifts:[404], carost:[406], escal:[500, 502], evidence:[514]
+};
+
+/* شاشةُ البلاغاتِ تبويبان: التذاكرُ وحدَها تقابلُ صفحةَ ٥١٨ */
+function cpFor(n) {
+  if (typeof CP_PAGES === 'undefined') return '';
+  if (n === 'incidents') {
+    return (S.tab.sg || 'sig') === 'tkt' ? cpStrip(518) : '';
+  }
+  const pgs = CP_ROUTE[n];
+  if (!pgs) return '';
+  return pgs.map(cpStrip).join('');
+}
 
 /* ══════════════════════════════════════════════════════════════════
    خطّةُ البرنامجِ الكاملة — من صعودِ الطائرةِ إلى العودةِ إلى بلدِه
@@ -66276,7 +67002,7 @@ const SCREENS = {
   hjunc: screenHjUnc, hjunb: screenHjUnb, hjact: screenHjAct,
   hjactd: screenHjActD, hjdiff: screenHjDiff,
   oplists: screenOplists,
-  oproster: screenOpRoster, opgaps: screenOpGaps, opreqs: screenOpReqs,
+  oplocteams: screenOpLocTeams, oproster: screenOpRoster, opgaps: screenOpGaps, opreqs: screenOpReqs,
   oprepdtl: screenOpRepDtl, opmem: screenOpMem, opblocks: screenOpBlocks,
   opsupreq: screenOpSupReq, opsupsh: screenOpSupSh,
   cquestions: screenCqAsk
@@ -66333,7 +67059,7 @@ function render() {
   wrap.className = 'stage' + (same ? ' nofx' : '');
   /* ترويسةٌ واحدةٌ لا ترويستان: الشاشةُ التي تكتب ترويستَها بنفسها
      (pageHead) لا تُسبَق بترويسةِ المسار — وإلّا ظهر العنوانُ مرّتين. */
-  const body = fn();
+  const body = fn() + cpFor(n);
   const ownHead = body.indexOf('class="ph-head"') >= 0;
   const autoHead = !S.wall && !ownHead && maySee(n) && n !== 'staffone' &&
     OX_SCENES.indexOf(n) < 0 ? controlRouteHeader(n) : '';
